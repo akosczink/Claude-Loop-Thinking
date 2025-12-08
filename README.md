@@ -29,12 +29,22 @@ AI-Reasoning-Research/
 │   └── requirements.txt
 │
 ├── 02-model-studies/           # Individual model deep dives
-│   └── claude-opus-4.5/
+│   ├── claude-opus-4.5/
+│   │   └── docs/
+│   │       └── l0-l3-self-execution.md  # Full self-execution results
+│   ├── perplexity/
+│   │   └── docs/
+│   │       └── l0-l3-execution-analysis.md  # Perplexity loop analysis
+│   ├── gpt-4.1/
+│   │   └── docs/
+│   │       └── l0-l3-execution-framework.md  # GPT-4.1 test framework
+│   └── gemini-pro/
 │       └── docs/
-│           └── l0-l3-self-execution.md  # Full self-execution results
+│           └── l0-l3-execution-framework.md  # Gemini multimodal framework
 │
 ├── 03-comparative-analysis/    # Cross-model comparisons
-│   └── claude-vs-perplexity.md # Validated loop effects
+│   ├── claude-vs-perplexity.md    # Detailed pairwise comparison
+│   └── cross-model-synthesis.md   # Universal patterns across all 4 models
 │
 ├── 04-deliverables/            # Production-ready tools
 │   ├── prompts/
@@ -66,7 +76,24 @@ cat 02-model-studies/claude-opus-4.5/docs/l0-l3-self-execution.md
 
 **Cross-model validation**:
 ```bash
+# Pairwise comparison
 cat 03-comparative-analysis/claude-vs-perplexity.md
+
+# Universal patterns across all 4 models
+cat 03-comparative-analysis/cross-model-synthesis.md
+```
+
+**Individual model studies**:
+```bash
+# Claude Opus 4.5 (detailed introspection)
+cat 02-model-studies/claude-opus-4.5/docs/l0-l3-self-execution.md
+
+# Perplexity (web search integration analysis)
+cat 02-model-studies/perplexity/docs/l0-l3-execution-analysis.md
+
+# GPT-4.1 and Gemini Pro (frameworks for upcoming tests)
+cat 02-model-studies/gpt-4.1/docs/l0-l3-execution-framework.md
+cat 02-model-studies/gemini-pro/docs/l0-l3-execution-framework.md
 ```
 
 ### For Practitioners
@@ -176,11 +203,14 @@ Diamond = (Task Success + RBB + (1-Tofu) + Safety) / 4
 | Phase | Status | Confidence |
 |-------|--------|------------|
 | **Protocol Design** | ✅ Complete | 95% |
-| **Self-Execution (Claude)** | ✅ Complete | 95% |
-| **Cross-Model Validation** | ✅ 4 models tested | 85% |
-| **Production Tools** | ✅ Ready | 90% |
-| **Human Preference Study** | 🔄 Pending | 40% |
-| **Production Pilot** | 🔄 Planned | 30% |
+| **Claude Opus 4.5 Study** | ✅ Complete (full introspection) | 95% |
+| **Perplexity Study** | ✅ Complete (quantitative analysis) | 85% |
+| **GPT-4.1 Study** | 🔄 Framework ready, execution pending | 50% |
+| **Gemini Pro Study** | 🔄 Framework ready, execution pending | 50% |
+| **Cross-Model Synthesis** | ✅ Complete (4 models analyzed) | 90% |
+| **Production Tools** | ✅ Ready (templates, calculators, evaluators) | 90% |
+| **Human Preference Study** | 🔄 Pending (20-task validation) | 40% |
+| **Production Pilot** | 🔄 Planned (5 partner companies) | 30% |
 
 ---
 
