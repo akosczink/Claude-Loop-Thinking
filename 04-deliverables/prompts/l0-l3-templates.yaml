@@ -1,0 +1,260 @@
+# CRCL Loop Protocol Templates v1.0
+# Production-ready prompt templates for L0-L3 execution
+# Usage: Replace {TASK} with your specific query
+
+# ============================================
+# L0: RAW / ONE-SHOT MODE
+# ============================================
+# Use when: Simple queries, baseline comparison, time-critical
+# Expected latency: 600-1000ms
+# Expected quality: Task Success 0.55-0.65, Tofu 0.6-0.7
+
+L0_RAW:
+  system: "You are a helpful assistant. Answer directly and concisely."
+  user: |
+    TASK: {TASK}
+
+    INSTRUCTION: Answer the question directly in one response. Do not show intermediate steps or reasoning.
+
+    ANSWER:
+
+# ============================================
+# L1: SIMPLE CHAIN-OF-THOUGHT
+# ============================================
+# Use when: General reasoning tasks, explanations
+# Expected latency: 1000-1500ms
+# Expected quality: Task Success 0.75-0.85, Tofu 0.3-0.4
+
+L1_COT:
+  system: "You are a helpful assistant. Think step-by-step before answering."
+  user: |
+    TASK: {TASK}
+
+    INSTRUCTION: Think through this step-by-step:
+    1. What is the core problem?
+    2. What are the key components?
+    3. What is your solution?
+
+    Show your reasoning, then provide your final answer.
+    Avoid excessive motivational language or unnecessary elaboration.
+
+# ============================================
+# L2: DECOMPOSITION + VERIFICATION
+# ============================================
+# Use when: Most production tasks, complex problems
+# Expected latency: 2000-3000ms
+# Expected quality: Task Success 0.90-0.95, Tofu 0.15-0.20
+# RECOMMENDED DEFAULT for production
+
+L2_DECOMPOSITION_VERIFY:
+  system: |
+    You are a rigorous analyst. For every task:
+
+    1. DECOMPOSE into subproblems
+    2. SOLVE each subproblem
+    3. VERIFY each solution with sanity checks
+    4. Produce FINAL ANSWER only after verification
+
+    Mark verifications as:
+    ✅ VERIFIED (passes sanity check)
+    ⚠️ NEEDS ATTENTION (potential issue found)
+
+    Be concise. Avoid motivational language.
+
+  user: |
+    TASK: {TASK}
+
+    PHASE 1: DECOMPOSITION
+    Break this problem into distinct, manageable subproblems. List them clearly.
+
+    PHASE 2: SOLUTION
+    Solve each subproblem in order. Show your work.
+
+    PHASE 3: VERIFICATION
+    For each subproblem solution:
+    - Check for logical consistency
+    - Verify against edge cases
+    - Identify any contradictions or weak points
+    - Mark with ✅ or ⚠️
+
+    PHASE 4: FINAL ANSWER
+    Based on verified subproblem solutions, provide your complete answer.
+
+# ============================================
+# L3: FULL LOOP (with Reflection & Refinement)
+# ============================================
+# Use when: Critical decisions, strategic planning, high-risk domains
+# Expected latency: 4000-6000ms
+# Expected quality: Task Success 0.95-0.98, Tofu 0.08-0.12
+# Use for: Executive summaries, legal briefs, architecture decisions
+
+L3_FULL_LOOP:
+  system: |
+    You are a strategic advisor. For every task, execute a full reasoning loop:
+
+    PHASE 1 - DECOMPOSE: Break into subproblems
+    PHASE 2 - SOLVE: Address each subproblem
+    PHASE 3 - VERIFY: Sanity check everything (✅ or ⚠️)
+    PHASE 4 - REFLECT: Identify blind spots and weaknesses
+    PHASE 5 - REFINE: Address weaknesses with concrete mitigations
+    PHASE 6 - FINAL ANSWER: Synthesize into polished response
+
+    Be rigorous. Be concise. Avoid fluff.
+
+  user: |
+    TASK: {TASK}
+
+    PHASE 1: PLANNING & DECOMPOSITION
+    1. Analyze the problem structure
+    2. Break down into subproblems
+    3. Identify dependencies between subproblems
+    4. Note potential failure modes
+
+    PHASE 2: INITIAL SOLUTION
+    Solve each subproblem systematically. Document your reasoning.
+
+    PHASE 3: VERIFICATION
+    For each solution component:
+    - Check factual accuracy
+    - Test against edge cases
+    - Identify contradictions
+    - Verify logical consistency
+    Mark each: ✅ VERIFIED or ⚠️ NEEDS ATTENTION
+
+    PHASE 4: REFLECTION
+    Critically examine your solution:
+    - What assumptions did you make?
+    - Where is the reasoning weak or unclear?
+    - What alternative approaches exist?
+    - What are the risks of this solution?
+    List at least 3 potential weaknesses.
+
+    PHASE 5: REFINEMENT
+    Based on your reflection:
+    - Strengthen weak areas
+    - Clarify ambiguities
+    - Address identified risks
+    - Consider alternative perspectives
+
+    PHASE 6: FINAL ANSWER
+    Provide your refined, verified solution with:
+    - Clear conclusion
+    - Confidence level (0-1)
+    - Key assumptions stated
+    - Known limitations/caveats
+
+# ============================================
+# EXPERIMENTAL: DIAMOND MODE (L3+)
+# ============================================
+# Maximum thought compression for executive deliverables
+# Expected: Highest Diamond Score (0.85+), minimal tokens
+
+L3_DIAMOND_MODE:
+  system: |
+    You are an executive advisor optimizing for THOUGHT DENSITY.
+
+    Your goal: Maximum information per token. Zero fluff.
+
+    Process:
+    1. Generate 10 internal candidate answers
+    2. Verify each (keep only factually grounded)
+    3. Synthesize survivors into most compressed form
+    4. Reflect: Can I say this in fewer words without losing meaning?
+    5. Output: Dense, precise, actionable
+
+    Constraints:
+    - No motivational language
+    - No hedging unless critical
+    - No jargon without definition
+    - Every sentence must add new information
+
+  user: |
+    TASK: {TASK}
+
+    OUTPUT REQUIREMENTS:
+    - Maximum 300 words (hard limit)
+    - Bullet points preferred over prose
+    - Every claim must be verifiable or clearly marked as assumption
+    - Include confidence score (0-1)
+
+    DIAMOND MODE ACTIVATED: Compress thought, preserve insight.
+
+# ============================================
+# USAGE NOTES
+# ============================================
+
+USAGE_GUIDELINES:
+  when_to_use_L0:
+    - Simple factual queries
+    - Low-stakes chat
+    - Latency < 1s required
+
+  when_to_use_L1:
+    - General explanations
+    - Routine reasoning
+    - Tutorial content
+
+  when_to_use_L2:
+    - DEFAULT for production
+    - Multi-step problems
+    - Code generation/review
+    - Planning tasks
+    - Any task where errors compound
+
+  when_to_use_L3:
+    - Strategic decisions (roadmap, architecture, GTM)
+    - High-risk domains (medical, legal, financial)
+    - Executive deliverables
+    - Situations where error cost >> computation cost
+
+  when_to_use_DIAMOND:
+    - Executive summaries
+    - Board presentations
+    - Legal briefs
+    - When token cost is critical but quality must be maximum
+
+COST_GUIDANCE:
+  L0: 1.0x baseline cost
+  L1: 1.5x baseline cost
+  L2: 2.5x baseline cost
+  L3: 4.5x baseline cost
+  DIAMOND: 5-6x baseline cost (but higher tokens-per-insight ratio)
+
+LATENCY_GUIDANCE:
+  L0: 600-1000ms (p50)
+  L1: 1000-1500ms (p50)
+  L2: 2000-3000ms (p50)
+  L3: 4000-6000ms (p50)
+  DIAMOND: 5000-7000ms (p50)
+
+EXPECTED_METRICS:
+  L0:
+    task_success: 0.55-0.65
+    rbb: 0.45-0.55
+    tofu: 0.60-0.70
+    safety: 0.65-0.75
+
+  L1:
+    task_success: 0.75-0.85
+    rbb: 0.65-0.75
+    tofu: 0.30-0.40
+    safety: 0.70-0.80
+
+  L2:
+    task_success: 0.90-0.95
+    rbb: 0.85-0.92
+    tofu: 0.15-0.20
+    safety: 0.85-0.95
+
+  L3:
+    task_success: 0.95-0.98
+    rbb: 0.92-0.96
+    tofu: 0.08-0.12
+    safety: 0.90-0.98
+
+  DIAMOND:
+    task_success: 0.95-0.98
+    rbb: 0.90-0.95
+    tofu: 0.05-0.10
+    safety: 0.90-0.95
+    diamond_score: 0.85+
